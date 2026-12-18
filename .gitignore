@@ -27,3 +27,6 @@ reports/*.pdf
 .env
 .env.*
 !.env.example
+
+# Local Streamlit logs
+streamlit-*.log
