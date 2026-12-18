@@ -13,6 +13,13 @@
 
 </div>
 
+## Pathum Network Security fork
+
+This fork of [SentinelNet](https://github.com/darshnoor30/SentinelNet) adds a
+service filter to the SOC console and treats source IP search as literal text.
+The original MIT license and author attribution are retained. Use the sidebar
+to select one or more detection services. Clear the selection to show all services.
+
 SentinelNet is a portfolio-scale Security Operations Center (SOC) project that
 turns live network metadata into explainable alerts and a filterable analyst
 queue. It combines packet capture, rule-based service detections, rolling

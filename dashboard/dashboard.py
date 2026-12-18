@@ -9,6 +9,8 @@ import plotly.express as px
 import streamlit as st
 from streamlit_autorefresh import st_autorefresh
 
+from detection_engine.alert_filters import filter_alerts
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 ALERT_FILE = PROJECT_ROOT / "alerts" / "alerts.csv"
 REQUIRED_COLUMNS = {"Timestamp", "SourceIP", "Port", "Service", "Severity"}
@@ -139,10 +141,13 @@ with st.sidebar:
         default=available_severities,
     )
     source_query = st.text_input("Source IP contains", placeholder="203.0.113")
+    services = st.multiselect(
+        "Detection service",
+        options=sorted(alerts["Service"].dropna().astype(str).unique()),
+        help="Leave empty to include all services.",
+    )
 
-filtered = alerts[alerts["Severity"].isin(severities)]
-if source_query:
-    filtered = filtered[filtered["SourceIP"].astype(str).str.contains(source_query, case=False)]
+filtered = filter_alerts(alerts, severities, source_query, services)
 
 if filtered.empty:
     st.warning("No alerts match the selected filters.")
